@@ -1,5 +1,5 @@
+
 node_modules/
-npm-debug.log*
 
 build/
 dist/
@@ -8,9 +8,7 @@ dist/
 .env.*
 
 .terraform/
-*.tfstate
-*.tfstate.*
+*.tfstate*
 *.tfvars
-*.tfplan
 
 .DS_Store
