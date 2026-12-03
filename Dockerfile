@@ -3,7 +3,6 @@ FROM --platform=$BUILDPLATFORM node:24-alpine AS build
 WORKDIR /app
 
 COPY app/package*.json ./
-COPY src ./src
 
 RUN npm ci --ignore-scripts
 
