@@ -86,4 +86,4 @@ jobs:
                 wait-for-service-stability: true
 
             - name: verify app health
-              run: curl -f https://tm.abdulecs.co.uk/health 
+              run: curl -f "${{ vars.APP_URL }}"
