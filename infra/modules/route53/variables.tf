@@ -1,7 +1,7 @@
 variable "domain-name" {
   type        = string
   description = "the domain name for the hosted zon"
-  default     = "abdulecs.co.uk"
+  default     = "tm.abdulecs.co.uk"
 }
 
 variable "record-name" {
