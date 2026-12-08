@@ -54,7 +54,7 @@ resource "aws_lb_target_group" "cyberchef-tg" {
   vpc_id      = var.vpc-id
 
   health_check {
-    path = "/health"
+    path = "/"
   }
 }
 
