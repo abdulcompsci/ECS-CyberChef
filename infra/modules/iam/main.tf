@@ -141,7 +141,8 @@ resource "aws_iam_policy" "github-ecs-policy" {
 
         Action = [
           "ecs:DescribeTaskDefinition",
-          "ecs:RegisterTaskDefinition"
+          "ecs:RegisterTaskDefinition" ,
+          "ecs:TagResource",
         ]
 
         Resource = "*"
@@ -152,7 +153,8 @@ resource "aws_iam_policy" "github-ecs-policy" {
 
         Action = [
           "ecs:UpdateService",
-          "ecs:DescribeServices"
+          "ecs:DescribeServices" , 
+          "ecs:TagResource",
         ]
 
         Resource = var.ecs-service-arn
