@@ -4,6 +4,11 @@ on:
     push:
         branches:
         - main
+        paths:
+          - 'Dockerfile'
+          - '.github/workflows/build.yml'
+          - 'app/**'
+          - '.dockerignore'
     
     workflow_dispatch:
 
@@ -23,7 +28,7 @@ jobs:
               uses: actions/checkout@v7  
               
             - name: Configure aws with OIDC
-              uses: aws-actions/configure-aws-credentials@v6.3.0
+              uses: aws-actions/configure-aws-credentials@v6.3.2
               with:
                 aws-region: ${{env.AWS_REGION}}
                 role-to-assume: ${{ vars.AWS_ROLE_ARN }}
@@ -61,3 +66,24 @@ jobs:
 
             - name: push image 
               run: docker push ${{ steps.login-ecr.outputs.registry }}/${{ vars.ECR_REPOSITORY }}:${{ github.sha }}
+
+            
+            - name: update task definition
+              id: task-definition
+              uses: aws-actions/amazon-ecs-render-task-definition@v1
+              with:
+                task-definition-family: ${{vars.ECS_TASKFAMILY }}
+                container-name: ${{ vars.ECS_CONTAINER }}
+                image: ${{ steps.login-ecr.outputs.registry }}/${{ vars.ECR_REPOSITORY }}:${{ github.sha }}  
+
+
+            - name: deploy new image to ECS
+              uses: aws-actions/amazon-ecs-deploy-task-definition@v2
+              with:
+                task-definition: ${{ steps.task-definition.outputs.task-definition }}
+                service: ${{ vars.ECS_SERVICE }}
+                cluster: ${{ vars.ECS_CLUSTER }}
+                wait-for-service-stability: true
+
+            - name: verify app health
+              run: curl -f https://tm.abdulecs.co.uk/health 
