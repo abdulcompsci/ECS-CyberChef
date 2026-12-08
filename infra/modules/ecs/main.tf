@@ -98,6 +98,10 @@ resource "aws_ecs_service" "cyberchef-service" {
     ]
   }
 
+  lifecycle {
+    ignore_changes = [task_definition]
+  }
+
   tags = {
     Name        = "${var.project_name}-service"
     Environment = var.environment

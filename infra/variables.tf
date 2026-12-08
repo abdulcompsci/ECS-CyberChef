@@ -19,5 +19,5 @@ variable "domain_name" {
 variable "oidc-subject" {
   type        = string
   description = "the subject of the OIDC provider for github actions"
-  default     = "repo:abdulcompsci/ECS-CyberChef:ref:refs/heads/main"
+  default     = "repo:abdulcompsci@96025390/ECS-CyberChef@1470746878:ref:refs/heads/main"
 }

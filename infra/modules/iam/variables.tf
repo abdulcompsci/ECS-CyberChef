@@ -43,3 +43,53 @@ variable "url-github" {
   default     = "https://token.actions.githubusercontent.com"
 
 }
+
+variable "bucket-arn" {
+  type        = string
+  description = "the arn of the s3 bucket to be used in the policy"
+  default     = "arn:aws:s3:::ecs-cyberchef"
+}
+
+variable "terraform-state" {
+  type        = string
+  description = "terraform state of the application"
+  default     = "arn:aws:s3:::ecs-cyberchef/terraform.tfstate"
+}
+
+variable "ecs-policy-arn" {
+  type        = string
+  description = "policy arn for ecs to be used in pipelines"
+  default     = "arn:aws:iam::aws:policy/AmazonECS_FullAccess"
+}
+
+variable "vpc-policy-arn" {
+  type        = string
+  description = "policy arn for vpc to be used in pipelines"
+  default     = "arn:aws:iam::aws:policy/AmazonVPCFullAccess"
+}
+
+variable "alb-policy-arn" {
+  type        = string
+  description = "policy arn for alb to be used in pipelines"
+  default     = "arn:aws:iam::aws:policy/ElasticLoadBalancingFullAccess"
+}
+
+variable "route53-policy-arn" {
+  type        = string
+  description = "policy arn for route53 to be used in pipelines"
+  default     = "arn:aws:iam::aws:policy/AmazonRoute53FullAccess"
+}
+
+
+variable "acm-policy-arn" {
+  type        = string
+  description = "policy arn for acm to be used in pipelines"
+  default     = "arn:aws:iam::aws:policy/AWSCertificateManagerFullAccess"
+}
+
+
+variable "ecs-service-arn" {
+  type        = string
+  description = "the arn of the ecs service to be used in the policy"
+  default = "arn:aws:ecs:eu-west-2:986707059976:service/cyberchef-dev-cluster/cyberchef-dev-service"
+}
