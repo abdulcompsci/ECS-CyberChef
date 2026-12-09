@@ -1,0 +1,64 @@
+name: Deploy infra
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+        - 'infra/**'
+        - '.github/workflows/deploy.yml'  
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: eu-west-2
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: infra
+
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v7
+        
+      - name: set up terraform
+        uses: hashicorp/setup-terraform@v4
+
+      - name: configure aws with OIDC
+        uses: aws-actions/configure-aws-credentials@v6.3.0
+        with:
+          aws-region: ${{ env.AWS_REGION }}
+          role-to-assume: ${{ vars.TERRAFORM_ROLE_ARN }}
+
+      - name: Terraform init
+        run: terraform init -input=false
+
+      - name: Terraform format check
+        run: terraform fmt -check --recursive
+
+      - name: Terraform validate
+        run: terraform validate
+        
+      - name: set up tflint
+        uses: terraform-linters/setup-tflint@v6
+
+      - name: start tflint
+        run: tflint --init
+
+      - name: run tflint
+        run: tflint --recursive
+
+      - name: Terraform plan
+        run: terraform plan -input=false -out=tfplan
+
+      - name: Terraform apply
+        run: terraform apply -input=false tfplan
+
+      - name: Verify application deployment
+        run: curl -f "${{ vars.APP_URL }}"
