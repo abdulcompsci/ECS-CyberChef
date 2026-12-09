@@ -36,7 +36,6 @@ module "ecs" {
   vpc-id            = module.vpc.vpc-id
   privsubnet-az1    = module.vpc.privsubnet-az1
   privsubnet-az2    = module.vpc.privsubnet-az2
-  repo-cyberchef    = module.ecr.repo-cyberchef
   task-execute-role = module.iam.task-execute-role
   task-role         = module.iam.task-role
   tg-arn            = module.alb.tg-arn

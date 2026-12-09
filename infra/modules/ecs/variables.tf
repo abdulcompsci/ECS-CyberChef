@@ -30,10 +30,6 @@ variable "memory_allocation" {
   default     = 512
 }
 
-variable "repo-cyberchef" {
-  type        = string
-  description = "the ecr repo for the image"
-}
 
 variable "tg-arn" {
   type        = string
