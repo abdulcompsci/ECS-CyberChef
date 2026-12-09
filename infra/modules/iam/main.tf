@@ -323,3 +323,8 @@ resource "aws_iam_role_policy_attachment" "terraform-ecr" {
   role       = aws_iam_role.terraform-deploy-role.name
   policy_arn = var.ecr-policy-arn
 }
+
+resource "aws_iam_role_policy_attachment" "cloudwatch-logs" {
+  role       = aws_iam_role.terraform-deploy-role.name
+  policy_arn = var.cloudwatch-policy-arn
+}

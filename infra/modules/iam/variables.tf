@@ -99,3 +99,10 @@ variable "ecr-policy-arn" {
   description = "full access for ecr to be used in pipelines"
   default     = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryFullAccess"
 }
+
+variable "cloudwatch-policy-arn" {
+  type        = string
+  description = "full access for cloudwatch to be used in the pipelines"
+  default     = "arn:aws:iam::aws:policy/CloudWatchFullAccess"
+
+}
