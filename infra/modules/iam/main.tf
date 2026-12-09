@@ -255,7 +255,9 @@ resource "aws_iam_policy" "terraform-iam" {
           "iam:GetPolicy",
           "iam:GetPolicyVersion",
           "iam:ListAttachedRolePolicies",
-          "iam:ListRoleTags"
+          "iam:ListRoleTags" ,
+          "iam:ListRolePolicies" ,
+          "iam:ListOpenIDConnectProviders" ,
         ]
 
         Resource = "*"
@@ -314,4 +316,9 @@ resource "aws_iam_role_policy_attachment" "terraform-route53" {
 resource "aws_iam_role_policy_attachment" "terraform-acm" {
   role       = aws_iam_role.terraform-deploy-role.name
   policy_arn = var.acm-policy-arn
+}
+
+resource "aws_iam_role_policy_attachment" "terraform-ecr" {
+  role       = aws_iam_role.terraform-deploy-role.name
+  policy_arn = var.ecr-policy-arn
 }

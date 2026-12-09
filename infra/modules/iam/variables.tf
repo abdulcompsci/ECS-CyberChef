@@ -93,3 +93,9 @@ variable "ecs-service-arn" {
   description = "the arn of the ecs service to be used in the policy"
   default     = "arn:aws:ecs:eu-west-2:986707059976:service/cyberchef-dev-cluster/cyberchef-dev-service"
 }
+
+variable "ecr-policy-arn" {
+  type    = string
+  description = "full access for ecr to be used in pipelines"
+  default = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryFullAccess"
+}
