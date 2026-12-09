@@ -91,5 +91,5 @@ variable "acm-policy-arn" {
 variable "ecs-service-arn" {
   type        = string
   description = "the arn of the ecs service to be used in the policy"
-  default = "arn:aws:ecs:eu-west-2:986707059976:service/cyberchef-dev-cluster/cyberchef-dev-service"
+  default     = "arn:aws:ecs:eu-west-2:986707059976:service/cyberchef-dev-cluster/cyberchef-dev-service"
 }
