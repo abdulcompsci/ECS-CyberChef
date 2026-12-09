@@ -35,7 +35,7 @@ jobs:
         uses: aws-actions/configure-aws-credentials@v6.3.0
         with:
           aws-region: ${{ env.AWS_REGION }}
-          role-to-assume: ${{ vars.TERRAFORM_ROLE_ARN }}
+          role-to-assume: ${{ vars.DESTROY_ROLE_ARN }}
 
       - name: Terraform init
         run: terraform init -input=false
