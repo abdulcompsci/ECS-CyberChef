@@ -255,9 +255,9 @@ resource "aws_iam_policy" "terraform-iam" {
           "iam:GetPolicy",
           "iam:GetPolicyVersion",
           "iam:ListAttachedRolePolicies",
-          "iam:ListRoleTags" ,
-          "iam:ListRolePolicies" ,
-          "iam:ListOpenIDConnectProviders" ,
+          "iam:ListRoleTags",
+          "iam:ListRolePolicies",
+          "iam:ListOpenIDConnectProviders",
         ]
 
         Resource = "*"

@@ -95,7 +95,7 @@ variable "ecs-service-arn" {
 }
 
 variable "ecr-policy-arn" {
-  type    = string
+  type        = string
   description = "full access for ecr to be used in pipelines"
-  default = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryFullAccess"
+  default     = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryFullAccess"
 }
