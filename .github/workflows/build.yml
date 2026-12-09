@@ -5,10 +5,10 @@ on:
         branches:
         - main
         paths:
-          - 'Dockerfile'
-          - '.github/workflows/build.yml'
-          - 'app/**'
-          - '.dockerignore'
+          - "Dockerfile"
+          - ".github/workflows/build.yml"
+          - "app/**"
+          - ".dockerignore"
     
     workflow_dispatch:
 
