@@ -1,0 +1,50 @@
+name: destroy infra
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type destroy to confirm you want to destroy the infrastructure"
+        required: true
+        type: string
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: eu-west-2
+
+jobs:
+  destroy:
+    if: ${{ inputs.confirm == 'destroy' }}
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: infra
+
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v7
+
+      - name: setup terraform
+        uses: hashicorp/setup-terraform@v4
+
+      - name: configure aws with OIDC
+        uses: aws-actions/configure-aws-credentials@v6.3.0
+        with:
+          aws-region: ${{ env.AWS_REGION }}
+          role-to-assume: ${{ vars.TERRAFORM_ROLE_ARN }}
+
+      - name: Terraform init
+        run: terraform init -input=false
+
+      - name: Terraform destroy plan
+        run: terraform plan -destroy -input=false -out=destroy.tfplan
+
+      - name: Show destroy plan
+        run: terraform show destroy.tfplan
+
+      - name: Terraform destroy
+        run: terraform apply -input=false destroy.tfplan
