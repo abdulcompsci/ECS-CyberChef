@@ -1,15 +1,18 @@
 # CyberChef AWS ECS Fargate Deployment
 
 ## Contents
+## Contents
 
 - [Project Overview](#project-overview)
+  - [Application Demo](#application-demo)
+  - [Technology Stack](#technology-stack)
 - [Architecture](#architecture)
 - [Implementation](#implementation)
 - [Monitoring and Alerting](#monitoring-and-alerting)
-- [Getting Started](#getting-started)
 - [Design Decisions & Trade-offs](#design-decisions--trade-offs)
 - [Lessons Learned](#lessons-learned)
-
+- [Running Locally](#running-locally)
+  
 ## Project Overview
 
 ### What is this project
@@ -129,16 +132,9 @@ When configuring my S3 as my remote backend I also implemented S3 native State l
 
 ## Monitoring and Alerting
 
-## Getting Started
-
-### Prerequisites
-
-### Running Locally
-
-### Deploying to AWS
-
-### Destroying the Infrastructure
-
 ## Design Decisions & Trade-offs
+
+## Running Locally
+
 
 ## Lessons Learned
