@@ -33,15 +33,26 @@ https://github.com/user-attachments/assets/73c2991c-ed9b-4044-a015-c95f78e7bb20
 
 
 
-
-
-
-
-
-
 ### Technology Stack
 
+- **Cloud Platform:** AWS
+- **Containerisation:** Docker
+- **Container Orchestration:** ECS Fargate
+- **Container Registry:** ECR
+- **Infrastructure as Code:** Terraform
+- **CI/CD:** GitHub Actions
+- **Networking:** VPC, ALB, NAT Gateway
+- **DNS & TLS:** Route 53, ACM
+- **Security:** IAM, OIDC, Grype
+- **Monitoring & Logging:** CloudWatch
+- **Remote State:** S3
+- **Version Control:** Git, GitHub
+
+
 ## Architecture
+<p align="center">
+  <img width="650" alt="CyberChef Architecture" src="https://github.com/user-attachments/assets/25cfb2d9-005b-4abe-8774-888954c6d4f3" />
+</p>
 
 ## Implementation
 
