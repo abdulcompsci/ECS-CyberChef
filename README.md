@@ -57,8 +57,71 @@ https://github.com/user-attachments/assets/73c2991c-ed9b-4044-a015-c95f78e7bb20
 ## Implementation
 
 ### Containerisation
+For containerising CyberChef the idea was to produce a lightweight and portable container image without including unnecessary dependencies in runtime stage, so I implemented a multi stage docker build separating the build process and run.
+
+**Build Stage:**
+
+I chose Node.js Alpine as the base image for the build stage because it provides a lightweight environment whilst ensuring compatibility with CyberChef, which requires Node.js and npm to install its dependencies and build the application.
+
+Alpine also provides a smaller base image compared to standard Node.js images, reducing its storage requirements and the amount of data downloaded when pulling the image.
+
+**Run Stage:**
+
+I chose unprivileged Nginx Alpine as the base image for the runtime stage because CyberChef operates client-side, meaning Node.js is no longer required once the application has been built.
+
+Ngninx is also suited well for static web pages since it can serve compiled HTML, CSS and JavaScript files directly to the user's browser without requiring Node.js or its build dependencies, therefore the final image contains fewer components and less storage space.
+
+I also chose the unprivileged version of Nginx because it runs as a non-root user, limiting the permissions available within the container and reducing the potential impact of security vulnerabilities.
+
+<img width="522" height="56" alt="Screenshot 2026-12-10 at 16 37 19" src="https://github.com/user-attachments/assets/dc838aa2-d9ae-4006-ae7b-db4204e1df34" />
+
+As a result the final image has a local disk usage of 223 MB and a compressed size of 73.9 MB.
+
 
 ### Infrastructure as Code
+
+**Infrastructure provisioning:**
+
+I chose Terraform to provision and manage my infrastructure, allowing me to define its desired state through code rather than manually configuring resources in the AWS Management Console.
+
+This makes the infrastructure reproducible and easier to maintain. It also allows proposed infrastructure changes to be reviewed using terraform plan before they are applied, reducing the risk of unintended modifications.
+
+**Module Architecture:**
+
+I structured my Terraform configuration using modules, separating the infrastructure into individual modules based on their responsibilities. This follows the principle of separation of concerns making the configuration easier to maintain and modify without unnecessarily affecting  unrelated components.
+
+I also used variables and outputs to pass values between modules rather than hardcoding them throughout my configuration. This follows the DRY (Don't Repeat Yourself) principle which improves the reusability.For example in the VPC module it displays the subnet IDs as outputs, which are then used by the ALB and ECS modules. This allows modules to automatically reference the resources created by other modules, rather than requiring me to manually enter their values.
+
+
+
+**Terraform Folder Structure:**
+
+```text
+infra/
+├── .terraform.lock.hcl
+├── main.tf
+├── modules/
+│   ├── acm/
+│   ├── alb/
+│   ├── ecr/
+│   ├── ecs/
+│   ├── iam/
+│   ├── route53/
+│   └── vpc/
+├── output.tf
+├── provider.tf
+└── variables.tf
+```
+
+**Remote State Management**
+
+I configured Amazon S3 as the remote backend for Terraform to store the state file rather than on my local machine.This is important because infrastructure provisioning was integrated into GitHub Actions pipeline, where each workflow runs in a environment allowing it to access the existing state of Terraform and manage previously provisioned resources instead of losing track of them.
+
+Although this is an individual project, I wanted to follow practices related to collaborative environments where typically multiple engineers will access a shared state file and manage the same infrastructure.
+
+**State locking**
+
+When configuring my S3 as my remote backend I also implemented S3 native State locking which prevents multiple Terraform operations from modifying the same state simultaneously.For example, if two deployment pipelines attempt to modify the infrastructure at the same time, state locking ensures that only one operation can modify the state at a time, preventing multiple operations from overwriting each other's changes or a corrupt state.
 
 ### CI/CD
 
