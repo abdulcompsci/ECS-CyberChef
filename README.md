@@ -127,6 +127,20 @@ Although this is an individual project, I wanted to follow practices related to 
 When configuring my S3 as my remote backend I also implemented S3 native State locking which prevents multiple Terraform operations from modifying the same state simultaneously.For example, if two deployment pipelines attempt to modify the infrastructure at the same time, state locking ensures that only one operation can modify the state at a time, preventing multiple operations from overwriting each other's changes or a corrupt state.
 
 ### CI/CD
+**Pipeline Overview**
+I chose GitHub Actions to automate the build, deployment and destruction processes rather than manually executing them, making them more consistent and repeatable. The reason for opting for GitHub Actions rather than other platforms is its accessibility to integrate with my source code on GitHub and its integration with AWS through OIDC.
+
+I separated the pipelines into three workflows (build, deploy and destroy), allowing me to execute them independently, providing greater control and making it easier to identify and troubleshoot issues.
+
+
+**Build Pipeline**
+
+The purpose of the build pipeline is to automate the process of building the Docker image, scanning it for vulnerabilities and publishing it to Amazon ECR.Once the image has been pushed to ECR, the pipeline updates the ECS task definition to reference the newly pushed image and updates the ECS service, which replaces the existing tasks with new ones. 
+
+Grype Scanning was implemented as part of a security scan of the container image, before it is pushed to ECR, it is scanned to highlight and detect any vulnerabilities that should the developer be aware of before deployment.
+
+When tagging and pushing images to ECR, i used the Git commit SHA to provide traceability between the image and its source code. Instead of using the latest tag, which can reference different image versions over time, using the Git commit SHA allows me to identify the exact commit from which an image was built, making it easier to troubleshoot issues and roll back to previous versions if needed.
+
 
 ### Security
 
