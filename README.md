@@ -141,6 +141,27 @@ Grype Scanning was implemented as part of a security scan of the container image
 
 When tagging and pushing images to ECR, i used the Git commit SHA to provide traceability between the image and its source code. Instead of using the latest tag, which can reference different image versions over time, using the Git commit SHA allows me to identify the exact commit from which an image was built, making it easier to troubleshoot issues and roll back to previous versions if needed.
 
+<img width="900" height="500" alt="Screenshot 2026-12-11 at 08 19 42" src="https://github.com/user-attachments/assets/40615255-023d-4187-9847-1f5db24bd9cd" />
+
+**Deploy Pipeline**
+
+The purpose of the deployment pipeline is to automate the provisioning and changes of my AWS infrastructure using Terraform, removing the need to manually execute Terraform commands from my machine.
+
+Before applying any infrastructure changes, I added several validation checks using terraform fmt, terraform validate and TFLint. The purpose of these checks is to maintain consistent formatting, identify any invalid configurations and detect issues before provisioning resources.
+
+The pipeline then executes terraform plan to determine the planned infrastructure changes and then terraform apply to implement them.
+
+I also added a deployment verification step to check if the application is accessible following the deployment.
+
+<img width="900" height="500" alt="Screenshot 2026-12-09 at 08 38 35" src="https://github.com/user-attachments/assets/4b6cc1b8-fc93-4456-a894-57bcb33d8ecc" />
+
+**Destroy Pipeline**
+
+The purpose of the destroy pipeline is to automate the deletion of AWS resources provisioned through Terraform rather than manually deleting individual resources through the AWS Console.
+
+This is particularly useful for short lived environments such as development and testing, allowing to remove resources when they are no longer needed to avoid big AWS costs.
+
+
 
 ### Security
 
