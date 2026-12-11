@@ -20,7 +20,6 @@
 - [Running Locally](#running-locally)
   - [Prerequisites](#prerequisites)
 - [Lessons Learned](#lessons-learned)
-- 
 ## Project Overview
 
 ### What is this project?
