@@ -3,14 +3,22 @@
 ## Contents
 
 - [Project Overview](#project-overview)
+  - [What is this project?](#what-is-this-project)
+  - [Why CyberChef?](#why-cyberchef)
+  - [Why ECS?](#why-ecs)
   - [Application Demo](#application-demo)
   - [Technology Stack](#technology-stack)
 - [Architecture](#architecture)
 - [Implementation](#implementation)
+  - [Containerisation](#containerisation)
+  - [Infrastructure as Code](#infrastructure-as-code)
+  - [CI/CD](#cicd)
 - [Monitoring and Alerting](#monitoring-and-alerting)
 - [Design Decisions & Trade-offs](#design-decisions--trade-offs)
-- [Lessons Learned](#lessons-learned)
+- [Known Limitations](#known-limitations)
 - [Running Locally](#running-locally)
+  - [Prerequisites](#prerequisites)
+- [Lessons Learned](#lessons-learned)
   
 ## Project Overview
 
@@ -29,7 +37,7 @@ You might be wondering why I chose to host this application on ECS rather than E
 
 For me, the main focus of this project wasn't simply to host an application but to challenge myself and gain hands on experience with an end-to-end deployment.
 
-What I particularly liked about ECS Fargate was that I could work with container orchestration without having to provision and manage the underlying servers myself. This allowed me to spend more time with the actual implementation.
+What I particularly liked about ECS Fargate was that I could deploy and manage containers without having to provision and maintain the underlying servers myself.This allowed me to spend more time with the actual implementation.
 
 Although there are simpler and cheaper ways to host CyberChef, I felt I would learn much more by taking this approach.
 
@@ -42,16 +50,19 @@ https://github.com/user-attachments/assets/73c2991c-ed9b-4044-a015-c95f78e7bb20
 ### Technology Stack
 
 - **Cloud Platform:** AWS
-- **Containerisation:** Docker
-- **Container Orchestration:** ECS Fargate
-- **Container Registry:** ECR
+- **Containerisation:** Docker, Nginx, Node.js
+- **Container Orchestration:** Amazon ECS Fargate
+- **Container Registry:** Amazon ECR
 - **Infrastructure as Code:** Terraform
 - **CI/CD:** GitHub Actions
-- **Networking:** VPC, ALB, NAT Gateway
-- **DNS & TLS:** Route 53, ACM
-- **Security:** IAM, OIDC, Grype
-- **Monitoring & Logging:** CloudWatch
-- **Remote State:** S3
+- **Networking:** VPC, Public and Private Subnets, Internet Gateway, NAT Gateways, Route Tables, Application Load Balancer, Target Groups
+- **DNS & TLS:** Amazon Route 53, AWS Certificate Manager (ACM)
+- **Domain Registration:** Cloudflare
+- **Security:** IAM, OIDC, Security Groups
+- **Vulnerability Scanning:** Grype
+- **Monitoring & Logging:** Amazon CloudWatch
+- **Infrastructure Validation:** Terraform Validate, TFLint
+- **Remote State Management:** Amazon S3
 - **Version Control:** Git, GitHub
 
 
@@ -248,7 +259,7 @@ Ensure the following tools are installed:
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/abdulcompsci/ECS-CyberChef.git
 cd ECS-CyberChef
 ```
 
