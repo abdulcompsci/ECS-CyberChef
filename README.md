@@ -1,25 +1,20 @@
 # CyberChef AWS ECS Fargate Deployment
 
-<a id="contents"></a>
+## Contents
+
 ## Contents
 
 - [Project Overview](#project-overview)
-  - [What is this project?](#what-is-this-project)
-  - [Why CyberChef?](#why-cyberchef)
-  - [Why ECS?](#why-ecs)
-  - [Application Demo](#application-demo)
-  - [Technology Stack](#technology-stack)
+- [Application Demo](#application-demo)
+- [Technology Stack](#technology-stack)
 - [Architecture](#architecture)
 - [Implementation](#implementation)
-  - [Containerisation](#containerisation)
-  - [Infrastructure as Code](#infrastructure-as-code)
-  - [CI/CD](#cicd)
 - [Monitoring and Alerting](#monitoring-and-alerting)
 - [Design Decisions & Trade-offs](#design-decisions--trade-offs)
 - [Known Limitations](#known-limitations)
 - [Running Locally](#running-locally)
-  - [Prerequisites](#prerequisites)
 - [Lessons Learned](#lessons-learned)
+  
 ## Project Overview
 
 ### What is this project?
