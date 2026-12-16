@@ -1,89 +1,83 @@
 name: Build docker image and push to ECR
 
 on:
-    push:
-        branches:
-        - main
-        paths:
-          - "Dockerfile"
-          - ".github/workflows/build.yml"
-          - "app/**"
-          - ".dockerignore"
-    
-    workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "Dockerfile"
+      - ".github/workflows/build.yml"
+      - "app/**"
+      - ".dockerignore"
+
+  workflow_dispatch:
 
 permissions:
-    id-token: write
-    contents: read
+  id-token: write
+  contents: read
 
 env:
-    AWS_REGION: eu-west-2
+  AWS_REGION: eu-west-2
 
-jobs: 
-    build:
-        runs-on: ubuntu-latest
+jobs:
+  build:
+    runs-on: ubuntu-latest
 
-        steps:
-            - name: checkout repository
-              uses: actions/checkout@v7  
-              
-            - name: Configure aws with OIDC
-              uses: aws-actions/configure-aws-credentials@v6.3.2
-              with:
-                aws-region: ${{env.AWS_REGION}}
-                role-to-assume: ${{ vars.AWS_ROLE_ARN }}
-            
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v7
 
-            - name: verify identity
-              run: aws sts get-caller-identity 
-            
-            - name: log in into ECR
-              id: login-ecr
-              uses: aws-actions/amazon-ecr-login@v2
+      - name: Configure aws with OIDC
+        uses: aws-actions/configure-aws-credentials@v6.3.2
+        with:
+          aws-region: ${{ env.AWS_REGION }}
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
 
-          
-            - name: build image
-              run: docker build --platform "linux/arm64" -t ${{ steps.login-ecr.outputs.registry }}/${{ vars.ECR_REPOSITORY }}:${{ github.sha }} .
+      - name: verify identity
+        run: aws sts get-caller-identity
 
+      - name: log in into ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
 
-            - name: Scan image vunerabilties
-              id: security-scan
-              uses: anchore/scan-action@v7
-              with:
-                image: ${{ steps.login-ecr.outputs.registry }}/${{ vars.ECR_REPOSITORY }}:${{ github.sha }}
-                fail-build: false
-                severity-cutoff: high
-                output-format: json
+      - name: build image
+        run: docker build --platform "linux/arm64" -t ${{ steps.login-ecr.outputs.registry }}/${{ vars.ECR_REPOSITORY }}:${{ github.sha }} .
 
-            - name: upload grype scan report
-              if: always() 
-              uses: actions/upload-artifact@v7   
-              with:
-                name: grype artifact
-                path: ${{ steps.security-scan.outputs.json }}
-                if-no-files-found: ignore
+      - name: Scan image vunerabilties
+        id: security-scan
+        uses: anchore/scan-action@v7
+        with:
+          image: ${{ steps.login-ecr.outputs.registry }}/${{ vars.ECR_REPOSITORY }}:${{ github.sha }}
+          fail-build: false
+          severity-cutoff: high
+          output-format: json
 
+      - name: upload grype scan report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: grype artifact
+          path: ${{ steps.security-scan.outputs.json }}
+          if-no-files-found: ignore
 
-            - name: push image 
-              run: docker push ${{ steps.login-ecr.outputs.registry }}/${{ vars.ECR_REPOSITORY }}:${{ github.sha }}
+      - name: push image
+        run: docker push ${{ steps.login-ecr.outputs.registry }}/${{ vars.ECR_REPOSITORY }}:${{ github.sha }}
 
-            
-            - name: update task definition
-              id: task-definition
-              uses: aws-actions/amazon-ecs-render-task-definition@v1
-              with:
-                task-definition-family: ${{vars.ECS_TASKFAMILY }}
-                container-name: ${{ vars.ECS_CONTAINER }}
-                image: ${{ steps.login-ecr.outputs.registry }}/${{ vars.ECR_REPOSITORY }}:${{ github.sha }}  
+      - name: update task definition
+        id: task-definition
+        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        with:
+          task-definition-family: ${{ vars.ECS_TASKFAMILY }}
+          container-name: ${{ vars.ECS_CONTAINER }}
+          image: ${{ steps.login-ecr.outputs.registry }}/${{ vars.ECR_REPOSITORY }}:${{ github.sha }}
 
+      - name: deploy new image to ECS
+        uses: aws-actions/amazon-ecs-deploy-task-definition@v2
+        with:
+          task-definition: ${{ steps.task-definition.outputs.task-definition }}
+          service: ${{ vars.ECS_SERVICE }}
+          cluster: ${{ vars.ECS_CLUSTER }}
+          wait-for-service-stability: true
 
-            - name: deploy new image to ECS
-              uses: aws-actions/amazon-ecs-deploy-task-definition@v2
-              with:
-                task-definition: ${{ steps.task-definition.outputs.task-definition }}
-                service: ${{ vars.ECS_SERVICE }}
-                cluster: ${{ vars.ECS_CLUSTER }}
-                wait-for-service-stability: true
-
-            - name: verify app health
-              run: curl -f "${{ vars.APP_URL }}"
+      - name: verify app health
+        run: curl -f "${{ vars.APP_URL }}"
