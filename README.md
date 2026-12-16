@@ -1,11 +1,11 @@
 # CyberChef AWS ECS Fargate Deployment
 
 ## Contents
-
 - [Project Overview](#project-overview)
   - [What is this project?](#what-is-this-project)
   - [Why CyberChef?](#why-cyberchef)
   - [Why ECS?](#why-ecs)
+  - [Intended Usage](#intended-usage)
   - [Application Demo](#application-demo)
   - [Technology Stack](#technology-stack)
 - [Architecture](#architecture)
@@ -19,16 +19,6 @@
 - [Running Locally](#running-locally)
   - [Prerequisites](#prerequisites)
 - [Lessons Learned](#lessons-learned)
-
-
-
-
-
-
-
-
-
-
   
 ## Project Overview
 
@@ -42,6 +32,8 @@ The reason I chose CyberChef is the the amount of functionality it offers engine
 
 What I particularly like about CyberChef is how its makes complex operations easily accessible without requiring users to write custom scripts or rely on third party tools.Given its client side processing means its very useful when dealing with sensitive data, as users can perform operations without sending their data to an external processing server.
 
+I also see CyberChef being particularly useful as a shared tool across different engineering teams within an organisation. Rather than relying on separate tools for encoding, encryption, hash generation, file analysis and data manipulation, CyberChef brings these operations together through a single interface. Its recipe-based approach allows engineers to save and share sequences of operations, making it easier for others to reproduce the same results without having to understand or rewrite the underlying scripts. This is where I saw the value in self-hosting CyberChef, as it could provide teams with a consistent, centrally maintained tool for carrying out everyday technical tasks.
+
 ### Why ECS?
 You might be wondering why I chose to host this application on ECS rather than EKS, Vercel or even S3 and CloudFront.
 
@@ -50,6 +42,9 @@ For me, the main focus of this project wasn't simply to host an application but 
 What I particularly liked about ECS Fargate was that I could deploy and manage containers without having to provision and maintain the underlying servers myself.This allowed me to spend more time with the actual implementation.
 
 Although there are simpler and cheaper ways to host CyberChef, I felt I would learn much more by taking this approach.
+
+### Intended usage
+When designing the infrastructure, I focused on supporting small-scale usage, similar to how CyberChef could be used as an internal engineering tool within an organisation, rather than a large public-facing service expecting thousands of concurrent users. Since CyberChef performs its operations directly within the user's browser, the main responsibility of the hosting infrastructure is to serve the application rather than handle its data processing.
 
 ### Application Demo
 
