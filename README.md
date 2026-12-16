@@ -2,8 +2,6 @@
 
 ## Contents
 
-## Contents
-
 - [Project Overview](#project-overview)
   - [What is this project?](#what-is-this-project)
   - [Why CyberChef?](#why-cyberchef)
